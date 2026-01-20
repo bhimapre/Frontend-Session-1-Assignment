@@ -18,14 +18,13 @@ function AddProduct() {
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         setValues((prev) => ({
             ...prev,
-            [e.target.name]: [e.target.value]
+            [e.target.name]: e.target.value
         }));
     }
 
     // Submit Form
     const submit = (e: ChangeEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        localStorage.setItem(e.target.name, JSON.stringify(e.target.value));
+        localStorage.setItem("product", JSON.stringify(values));
     }
 
     return (
@@ -33,7 +32,7 @@ function AddProduct() {
             <div className="w-full max-w-xs py-8">
 
                 {/* Form Section */}
-                <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 border-2 border-solid border-blue-700" onSubmit={() => handleSubmit(submit as any)}>
+                <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4 border-2 border-solid border-blue-700" onSubmit={handleSubmit(submit as any)}>
                     <div className="mb-4">
                         <label className="block text-blue-700 text-sm font-bold mb-2"> Product Id </label>
                         <input {...register("proId", {

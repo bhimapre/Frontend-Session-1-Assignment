@@ -4,7 +4,7 @@ function Product() {
 
     // Fetch Data From the LocalStorage
     const getForm = () => {
-        const storeValue = localStorage.getItem("");
+        const storeValue = localStorage.getItem("product");
         if (!storeValue) {
             return {
                 proId: "",
@@ -29,10 +29,9 @@ function Product() {
     }
 
     // Create Table Data
-    const rows = [createData('1', 'Nike Shoes', 1200, 10, "Footware"),
-    createData('2', 'Cricket Bat', 2500, 3, 'Sport'),
-    createData('3', 'Parle G', 10, 170, 'Daily Grocery')
-    ]
+    const product = getForm();
+
+    const rows = [createData(product.proId, product.proName, Number(product.proPrice), Number(product.proStock), product.proCategory)]
 
     return (
         <div className="bg-gray-200 p-6">
@@ -49,18 +48,25 @@ function Product() {
                         </TableRow>
                     </TableHead>
                     <TableBody>
-                        {rows.map((row) => (
-                            <TableRow key={row.proId}>
-                                <TableCell component="th" scope="row" align="center">
-                                    {row.proId}
+                        {rows.length === 0 ? (
+                            <TableRow>
+                                <TableCell align="center">
+                                    No Product Found
                                 </TableCell>
-                                <TableCell align="center">{row.proName}</TableCell>
-                                <TableCell align="center">{row.proPrice}</TableCell>
-                                <TableCell align="center">{row.proStock}</TableCell>
-                                <TableCell align="center">{row.proCategory}</TableCell>
-                                <TableCell align="center"><Button variant="text">Edit</Button><Button variant="text" color="error">Delete</Button></TableCell>
                             </TableRow>
-                        ))}
+                        ) : (
+                            rows.map((row) => (
+                                <TableRow key={row.proId}>
+                                    <TableCell component="th" scope="row" align="center">
+                                        {row.proId}
+                                    </TableCell>
+                                    <TableCell align="center">{row.proName}</TableCell>
+                                    <TableCell align="center">{row.proPrice}</TableCell>
+                                    <TableCell align="center">{row.proStock}</TableCell>
+                                    <TableCell align="center">{row.proCategory}</TableCell>
+                                    <TableCell align="center"><Button variant="text">Edit</Button><Button variant="text" color="error">Delete</Button></TableCell>
+                                </TableRow>
+                            )))}
                     </TableBody>
                 </Table>
             </TableContainer>
